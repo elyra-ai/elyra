@@ -62,6 +62,13 @@
   cursor: pointer;
 }
 
+.elyra-expandableContainer-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
 .elyra-button {
   background-repeat: no-repeat;
   background-position: center;
