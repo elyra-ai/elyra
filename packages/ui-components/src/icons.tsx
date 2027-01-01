@@ -25,6 +25,7 @@ import errorIconSvg from '../style/icons/error.svg';
 import exportPipelineSvg from '../style/icons/export-pipeline.svg';
 import helpIconSvg from '../style/icons/help.svg';
 import importSvg from '../style/icons/import.svg';
+import javaIconSvg from '../style/icons/java-logo.svg';
 import pipelineComponentSvg from '../style/icons/pipeline-components.svg';
 import pipelineSvg from '../style/icons/pipeline-flow.svg';
 import rIconSvg from '../style/icons/r-logo.svg';
@@ -93,6 +94,10 @@ export const helpIcon = new LabIcon({
 export const tagIcon = new LabIcon({
   name: 'elyra:tagIcon',
   svgstr: tagIconSvg
+});
+export const javaIcon = new LabIcon({
+  name: 'elyra:javaIcon',
+  svgstr: javaIconSvg
 });
 export const rIcon = new LabIcon({
   name: 'elyra:rIcon',

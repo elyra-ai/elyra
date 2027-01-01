@@ -37,6 +37,7 @@ const TITLE_CLASS = 'elyra-expandableContainer-title';
 const ACTION_BUTTONS_WRAPPER_CLASS = 'elyra-expandableContainer-action-buttons';
 const ACTION_BUTTON_CLASS = 'elyra-expandableContainer-actionButton';
 const DRAGGABLE_CLASS = 'elyra-expandableContainer-draggable';
+const ICON_CLASS = 'elyra-expandableContainer-icon';
 
 /**
  * Expandable container props.
@@ -50,6 +51,7 @@ export interface IExpandableActionButton {
 
 export interface IExpandableComponentProps {
   displayName: string;
+  icon?: LabIcon;
   tooltip: string;
   actionButtons?: IExpandableActionButton[];
   onExpand?: (isExpanded: boolean) => void;
@@ -63,6 +65,7 @@ export interface IExpandableComponentProps {
  */
 export const ExpandableComponent: React.FC<IExpandableComponentProps> = ({
   displayName,
+  icon,
   tooltip,
   actionButtons = [],
   onExpand,
@@ -119,6 +122,11 @@ export const ExpandableComponent: React.FC<IExpandableComponentProps> = ({
             onMouseDown?.(event);
           }}
         >
+          {icon ? (
+            <span className={ICON_CLASS}>
+              <icon.react tag="span" elementPosition="center" width="16px" />
+            </span>
+          ) : null}
           {displayName}
         </span>
 

@@ -29,7 +29,10 @@ import { IMetadataResource } from '@elyra/services';
 import {
   ExpandableComponent,
   importIcon,
+  javaIcon,
+  rIcon,
   RequestErrors,
+  scalaIcon,
   trashIcon
 } from '@elyra/ui-components';
 
@@ -46,7 +49,9 @@ import { Notebook, NotebookPanel } from '@jupyterlab/notebook';
 import {
   copyIcon,
   editIcon,
+  markdownIcon,
   pasteIcon,
+  pythonIcon,
   LabIcon
 } from '@jupyterlab/ui-components';
 
@@ -66,6 +71,14 @@ import {
 const METADATA_EDITOR_ID = 'elyra-metadata-editor';
 const SNIPPET_DRAG_IMAGE_CLASS = 'elyra-codeSnippet-drag-image';
 const CODE_SNIPPETS_METADATA_CLASS = 'elyra-metadata-code-snippets';
+
+const LANGUAGE_ICONS: { [language: string]: LabIcon } = {
+  java: javaIcon,
+  markdown: markdownIcon,
+  python: pythonIcon,
+  r: rIcon,
+  scala: scalaIcon
+};
 
 /**
  * The threshold in pixels to start a drag event.
@@ -518,6 +531,12 @@ class CodeSnippetDisplay extends MetadataDisplay<ICodeSnippetDisplayProps> {
 
   // Render display of a code snippet
   renderMetadata = (metadata: IMetadataResource): JSX.Element => {
+    const language = this.extractMetadataLanguage(metadata);
+    const languageIcon = LANGUAGE_ICONS[language.trim().toLowerCase()];
+    const displayName = languageIcon
+      ? metadata.display_name
+      : this.getDisplayName(metadata);
+
     return (
       <div
         key={metadata.name}
@@ -528,7 +547,8 @@ class CodeSnippetDisplay extends MetadataDisplay<ICodeSnippetDisplayProps> {
         }
       >
         <ExpandableComponent
-          displayName={this.getDisplayName(metadata)}
+          displayName={displayName}
+          icon={languageIcon}
           tooltip={this.extractMetadataDescription(metadata)}
           actionButtons={this.actionButtons(metadata)}
           onExpand={(): void => {
